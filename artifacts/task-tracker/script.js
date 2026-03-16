@@ -133,7 +133,7 @@ function openDay(dayKey, date) {
 
   // Set header
   const dayMeta = DAYS.find(d => d.key === dayKey);
-  document.getElementById('dayTitle').textContent = dayMeta.label + ' ☀️';
+  document.getElementById('dayTitle').textContent = dayMeta.label + ' 🌊';
   document.getElementById('dayDate').textContent  = fmtFull(date);
 
   // Clear input
