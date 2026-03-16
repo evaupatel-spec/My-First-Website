@@ -1,0 +1,14 @@
+packages:
+  "framer-motion": "Smooth task list animations and progress ring transitions"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility to merge Tailwind classes without style conflicts"
+  "lucide-react": "Beautiful, consistent iconography"
+
+images:
+  - path: "artifacts/task-tracker/public/images/empty-state.png"
+    description: "A dark theme, sleek 3D minimalist illustration of a floating clipboard or checklist with a neon glowing violet checkmark. High quality, smooth lighting, subtle ambient glow, deep dark space background."
+    aspect_ratio: "1:1"
+
+notes:
+  - "The app uses localStorage for persistence as requested, avoiding external API dependencies."
+  - "Framer motion is used extensively for the progress ring and layout transitions to give a premium feel."
