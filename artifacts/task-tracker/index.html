@@ -2,15 +2,113 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Daily Task Tracker</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Summer Tasks ☀️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Sun decoration -->
+    <div class="sun" aria-hidden="true">
+      <div class="sun-core"></div>
+      <div class="rays">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div class="container">
+
+      <!-- Header -->
+      <header class="header">
+        <div class="header-text">
+          <h1 class="title">Summer Tasks ☀️</h1>
+          <p class="subtitle" id="dateDisplay"></p>
+        </div>
+        <div class="progress-wrap">
+          <svg class="ring" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle class="ring-bg" cx="50" cy="50" r="40"/>
+            <circle class="ring-fill" cx="50" cy="50" r="40" id="ringFill"/>
+          </svg>
+          <div class="ring-label">
+            <span class="ring-pct" id="ringPct">0%</span>
+            <span class="ring-sub">done</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat-card stat-total">
+          <span class="stat-icon">📋</span>
+          <span class="stat-value" id="statTotal">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-card stat-done">
+          <span class="stat-icon">✅</span>
+          <span class="stat-value" id="statDone">0</span>
+          <span class="stat-label">Completed</span>
+        </div>
+        <div class="stat-card stat-left">
+          <span class="stat-icon">⏳</span>
+          <span class="stat-value" id="statLeft">0</span>
+          <span class="stat-label">Remaining</span>
+        </div>
+      </div>
+
+      <!-- Add Task Form -->
+      <div class="add-card">
+        <div class="input-row">
+          <input
+            type="text"
+            id="taskInput"
+            class="task-input"
+            placeholder="What's the vibe today? 🌊"
+            maxlength="120"
+          />
+          <button class="add-btn" id="addBtn">+ Add</button>
+        </div>
+        <div class="priority-row">
+          <span class="priority-label">Priority:</span>
+          <button class="pri-btn pri-low active" data-priority="low">🟢 Low</button>
+          <button class="pri-btn pri-med" data-priority="medium">🟡 Medium</button>
+          <button class="pri-btn pri-high" data-priority="high">🔴 High</button>
+        </div>
+      </div>
+
+      <!-- Filters + Clear -->
+      <div class="toolbar">
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="active">Active</button>
+          <button class="filter-btn" data-filter="done">Done</button>
+        </div>
+        <button class="clear-btn" id="clearBtn">🧹 Clear Done</button>
+      </div>
+
+      <!-- Task List -->
+      <ul class="task-list" id="taskList"></ul>
+
+      <!-- Empty State -->
+      <div class="empty" id="emptyState">
+        <div class="empty-emoji">🏖️</div>
+        <p class="empty-title">No tasks here!</p>
+        <p class="empty-sub">Add something above to get the good vibes going ✨</p>
+      </div>
+
+    </div>
+
+    <!-- Wave decoration at bottom -->
+    <div class="wave-wrap" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,60 C240,110 480,10 720,60 C960,110 1200,10 1440,60 L1440,120 L0,120 Z" fill="rgba(255,255,255,0.15)"/>
+        <path d="M0,80 C360,30 720,120 1080,60 C1260,30 1380,90 1440,80 L1440,120 L0,120 Z" fill="rgba(255,255,255,0.1)"/>
+      </svg>
+    </div>
+
+    <script src="/script.js"></script>
   </body>
 </html>
