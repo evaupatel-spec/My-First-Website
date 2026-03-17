@@ -87,12 +87,72 @@ function isDayComplete(dayIdx) {
   return tasks.length > 0 && tasks.every(t => isTaskDone(t.id));
 }
 
+/* ── Sound ────────────────────────────────────────────────────── */
+let audioCtx = null;
+
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function playNote(ctx, freq, startTime, duration, vol = 0.28, type = 'sine') {
+  const osc  = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.type = type;
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0, startTime);
+  gain.gain.linearRampToValueAtTime(vol, startTime + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+  osc.start(startTime);
+  osc.stop(startTime + duration + 0.05);
+}
+
+function playTaskComplete() {
+  try {
+    const ctx   = getAudioCtx();
+    const now   = ctx.currentTime;
+    const notes = [523.25, 659.25, 783.99];   // C5 – E5 – G5
+    notes.forEach((freq, i) => playNote(ctx, freq, now + i * 0.10, 0.18));
+  } catch { }
+}
+
+function playDayComplete() {
+  try {
+    const ctx   = getAudioCtx();
+    const now   = ctx.currentTime;
+    // Rising arpeggio then held chord: C5 E5 G5 C6
+    const melody = [
+      { f: 523.25, t: 0.00, d: 0.20 },
+      { f: 659.25, t: 0.11, d: 0.20 },
+      { f: 783.99, t: 0.22, d: 0.20 },
+      { f: 1046.5, t: 0.33, d: 0.55 },
+      { f: 783.99, t: 0.33, d: 0.55 },
+      { f: 659.25, t: 0.33, d: 0.55 },
+      { f: 523.25, t: 0.33, d: 0.55 },
+    ];
+    melody.forEach(({ f, t, d }) => playNote(ctx, f, now + t, d, 0.22));
+  } catch { }
+}
+
 /* ── Task Actions ─────────────────────────────────────────────── */
 function toggleTask(taskId, dayIdx) {
+  const wasComplete = isDayComplete(dayIdx);
   state.completed[taskId] = !state.completed[taskId];
+  const isNowChecked = state.completed[taskId];
   saveState();
   updateDayCard(dayIdx);
   updateOverall();
+  if (isNowChecked) {
+    const nowComplete = isDayComplete(dayIdx);
+    if (nowComplete && !wasComplete) {
+      playDayComplete();
+    } else {
+      playTaskComplete();
+    }
+  }
   checkCongrats(dayIdx);
 }
 
@@ -121,6 +181,7 @@ function markAllDone(dayIdx) {
   } else {
     state.dayComplete[String(dayIdx)] = true;
     tasks.forEach(t => { state.completed[t.id] = true; });
+    playDayComplete();
     if (!state.congratsShown[String(dayIdx)]) {
       state.congratsShown[String(dayIdx)] = true;
       showToast(dayIdx);
