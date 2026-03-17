@@ -141,6 +141,25 @@ function addCustomTask(dayIdx, text) {
   return true;
 }
 
+function markAllDone(dayIdx) {
+  const tasks    = getAllTasks(dayIdx);
+  const allDone  = tasks.every(t => isTaskDone(t.id));
+  tasks.forEach(t => { state.completed[t.id] = !allDone; });
+  saveState();
+  if (!allDone) {
+    if (!state.congratsShown[dayIdx]) {
+      state.congratsShown[dayIdx] = true;
+      saveState();
+      showToast(dayIdx);
+    }
+  } else {
+    state.congratsShown[dayIdx] = false;
+    saveState();
+  }
+  updateDayCard(dayIdx);
+  updateOverall();
+}
+
 function deleteTask(taskId, dayIdx) {
   const isCustom = taskId.startsWith('custom-');
   if (isCustom) {
@@ -203,6 +222,8 @@ function updateDayStats(dayIdx) {
   card.querySelector('.mini-bar-fill').style.width = pct + '%';
   card.querySelector('.day-bar-fill').style.width = pct + '%';
   card.querySelector('.day-progress-count').textContent = `${done} / ${total}`;
+  const markBtn = card.querySelector('.mark-all-btn');
+  if (markBtn) markBtn.textContent = complete ? 'Unmark all' : 'Mark all done';
 
   const numEl = card.querySelector('.day-num');
   const dayData = BOOTCAMP[dayIdx];
@@ -312,6 +333,7 @@ function createDayCard(dayData, dayIdx) {
               <div class="day-bar-fill" style="width:${pct}%"></div>
             </div>
             <span class="day-progress-count">${done} / ${total}</span>
+            <button class="mark-all-btn" data-day="${dayIdx}">${complete ? 'Unmark all' : 'Mark all done'}</button>
           </div>
 
           <ul class="task-list"></ul>
@@ -350,6 +372,9 @@ function createDayCard(dayData, dayIdx) {
   header.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
   });
+
+  const markBtn = card.querySelector('.mark-all-btn');
+  markBtn.addEventListener('click', e => { e.stopPropagation(); markAllDone(dayIdx); });
 
   const input  = card.querySelector('.add-task-input');
   const addBtn = card.querySelector('.add-task-btn');

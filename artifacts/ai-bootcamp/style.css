@@ -367,6 +367,36 @@ body::before {
   font-weight: 600;
 }
 
+.mark-all-btn {
+  flex-shrink: 0;
+  background: transparent;
+  border: 1.5px solid rgba(78,135,160,0.28);
+  border-radius: 20px;
+  padding: 4px 13px;
+  font-family: var(--font);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ocean-dark);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+  letter-spacing: 0.01em;
+}
+
+.mark-all-btn:hover {
+  background: rgba(78,135,160,0.10);
+  border-color: var(--ocean);
+}
+
+.day-card.is-complete .mark-all-btn {
+  border-color: rgba(74,143,122,0.35);
+  color: var(--sage);
+}
+
+.day-card.is-complete .mark-all-btn:hover {
+  background: rgba(74,143,122,0.08);
+}
+
 /* ── Tasks ────────────────────────────────────────────────────── */
 .task-list {
   list-style: none;
