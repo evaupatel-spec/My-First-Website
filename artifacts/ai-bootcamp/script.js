@@ -2,77 +2,37 @@
 const BOOTCAMP = [
   {
     day: 1,
-    title: "Set Up & Dream Big",
-    description: "Today you'll lay the foundation. Pick your website idea, get your tools ready, and start thinking like a web creator. AI is your co-pilot from day one!",
-    congrats: "Amazing start! Your journey as a web builder has officially begun. 🚀",
-    tasks: [
-      { id: "1-1", text: "Choose your website idea (portfolio, business, blog, or something creative!)", emoji: "💡" },
-      { id: "1-2", text: "Set up your Replit account and create your first project", emoji: "⚙️" },
-      { id: "1-3", text: "Explore 3 AI tools: ChatGPT, Claude, and Gemini — try each one!", emoji: "🤖" },
-      { id: "1-4", text: "Write a project brief using AI: describe your website, audience, and goals", emoji: "📝" },
-      { id: "1-5", text: "Ask AI to generate 5 creative names for your website", emoji: "✨" },
-      { id: "1-6", text: "Share your idea in the cohort channel and give feedback to a peer", emoji: "🤝" },
-    ]
+    title: "Day 1",
+    congrats: "Day 1 complete — great start! 🚀",
+    tasks: []
   },
   {
     day: 2,
-    title: "Design with AI",
-    description: "Today is all about look and feel. Use AI to create a stunning visual identity — colors, fonts, layout — before writing a single line of code.",
-    congrats: "Your design is looking incredible! You've got a real vision now. 🎨",
-    tasks: [
-      { id: "2-1", text: "Generate a color palette using AI (prompt: 'Give me 5 colors for a [type] website that feels [adjective]')", emoji: "🎨" },
-      { id: "2-2", text: "Ask AI to describe your ideal layout — then sketch it on paper or a whiteboard", emoji: "📐" },
-      { id: "2-3", text: "Write your website copy (headlines, about text, CTAs) with AI assistance", emoji: "✍️" },
-      { id: "2-4", text: "Generate a logo concept — describe your brand to AI and refine the idea", emoji: "🔷" },
-      { id: "2-5", text: "Choose your typography: ask AI to recommend font pairings that match your vibe", emoji: "🅰️" },
-      { id: "2-6", text: "Get peer feedback on your design plan — share in the cohort channel", emoji: "💬" },
-    ]
+    title: "Day 2",
+    congrats: "Day 2 done — you're building momentum! 🎨",
+    tasks: []
   },
   {
     day: 3,
-    title: "Build with AI",
-    description: "Time to write code! Don't worry — AI will help you every step of the way. You'll build the core structure and style of your site today.",
-    congrats: "Your website is alive! That's real code you wrote — be proud! 💻",
-    tasks: [
-      { id: "3-1", text: "Build your HTML structure with AI: paste your design plan and ask for a semantic skeleton", emoji: "🏗️" },
-      { id: "3-2", text: "Add your CSS: ask AI to generate styles matching your color palette and fonts", emoji: "🎨" },
-      { id: "3-3", text: "Build your hero section — the big first impression at the top of your page", emoji: "⭐" },
-      { id: "3-4", text: "Create a responsive navigation menu with your page links", emoji: "🧭" },
-      { id: "3-5", text: "Build your main content section (about, services, portfolio, or blog posts)", emoji: "📄" },
-      { id: "3-6", text: "Make it mobile-friendly: ask AI to add responsive CSS breakpoints", emoji: "📱" },
-    ]
+    title: "Day 3",
+    congrats: "Halfway through — keep it up! 💻",
+    tasks: []
   },
   {
     day: 4,
-    title: "Polish & Level Up",
-    description: "Your site exists — now make it shine! Today you'll add interactive features, media, animations, and make sure it's optimized and professional.",
-    congrats: "This is genuinely impressive work. Your site is polished and professional! ✨",
-    tasks: [
-      { id: "4-1", text: "Add a contact form with validation (ask AI to generate the HTML + JS)", emoji: "📬" },
-      { id: "4-2", text: "Add smooth scroll animations and CSS transitions to make it feel alive", emoji: "💫" },
-      { id: "4-3", text: "Source and add images: use Unsplash, Pexels, or generate with AI", emoji: "🖼️" },
-      { id: "4-4", text: "Test on mobile, tablet, and desktop — fix any layout issues with AI help", emoji: "📲" },
-      { id: "4-5", text: "Write SEO meta tags and an Open Graph description (ask AI to generate them)", emoji: "🔍" },
-      { id: "4-6", text: "Cross-browser test in Chrome, Firefox, and Safari — fix any differences", emoji: "🌐" },
-    ]
+    title: "Day 4",
+    congrats: "Almost there — incredible work! ✨",
+    tasks: []
   },
   {
     day: 5,
-    title: "Launch & Celebrate",
-    description: "This is the big day! You'll deploy your website to the world, prepare your presentation, and celebrate five days of incredible work.",
-    congrats: "🎊 YOU DID IT! Your website is live — you're officially a web builder. Share it with the world!",
-    tasks: [
-      { id: "5-1", text: "Final review: ask AI to audit your code for bugs, accessibility issues, or improvements", emoji: "🔬" },
-      { id: "5-2", text: "Deploy your website live on Replit (click 'Publish' in the toolbar)", emoji: "🚀" },
-      { id: "5-3", text: "Share your live URL in the cohort channel — you've earned it!", emoji: "🔗" },
-      { id: "5-4", text: "Write a project reflection: what did you build, what did you learn, what's next?", emoji: "📖" },
-      { id: "5-5", text: "Prepare a 3-minute presentation: your idea, your process, a live demo, and one thing you're proud of", emoji: "🎤" },
-      { id: "5-6", text: "Present to the cohort and celebrate — you built a real website with AI in 5 days! 🥂", emoji: "🎉" },
-    ]
+    title: "Day 5",
+    congrats: "🎊 YOU DID IT! Five days, one website. Share it with the world!",
+    tasks: []
   }
 ];
 
-const STORAGE_KEY = 'ai-bootcamp-v2';
+const STORAGE_KEY = 'ai-bootcamp-v3';
 
 /* ── State ────────────────────────────────────────────────────── */
 let state = {
@@ -281,7 +241,14 @@ function rebuildTaskList(dayIdx, cardEl) {
   const ul = card.querySelector('.task-list');
   ul.innerHTML = '';
 
-  getAllTasks(dayIdx).forEach(task => {
+  const tasks = getAllTasks(dayIdx);
+
+  if (tasks.length === 0) {
+    ul.innerHTML = `<li class="task-empty-hint">🐚 No tasks yet — add yours below!</li>`;
+    return;
+  }
+
+  tasks.forEach(task => {
     ul.appendChild(createTaskItemEl(task, dayIdx));
   });
 }
@@ -325,8 +292,6 @@ function createDayCard(dayData, dayIdx) {
     <div class="day-body" id="day-body-${dayIdx}">
       <div class="day-body-inner">
         <div class="day-content">
-          <p class="day-desc">${dayData.description}</p>
-
           <div class="day-progress-row">
             <span class="day-progress-label">Progress</span>
             <div class="day-bar-track">
