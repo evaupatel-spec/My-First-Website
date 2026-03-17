@@ -35,21 +35,29 @@ const BOOTCAMP = [
 const STORAGE_KEY = 'ai-bootcamp-v3';
 
 /* ── State ────────────────────────────────────────────────────── */
-let state = {
-  completed:     {},   // { taskId: true }
-  customTasks:   {},   // { "dayIdx": [{id, text}] }
-  hiddenTasks:   {},   // { taskId: true }  — built-in tasks deleted by user
-  congratsShown: {}    // { "dayIdx": true }
+const DEFAULT_STATE = {
+  completed:     {},
+  customTasks:   {},
+  hiddenTasks:   {},
+  congratsShown: { "0": true, "1": true },
+  dayComplete:   { "0": true, "1": true }   // Days 1 & 2 start completed
 };
+
+let state = { ...DEFAULT_STATE };
 
 function loadState() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       const parsed = JSON.parse(saved);
-      state = { ...state, ...parsed };
+      state = { ...DEFAULT_STATE, ...parsed };
+      // Only apply the day-complete defaults if the user hasn't touched dayComplete yet
+      if (!parsed.dayComplete) {
+        state.dayComplete   = { "0": true, "1": true };
+        state.congratsShown = { "0": true, "1": true };
+      }
     }
-  } catch { state = { completed: {}, customTasks: {}, hiddenTasks: {}, congratsShown: {} }; }
+  } catch { state = { ...DEFAULT_STATE }; }
 }
 
 function saveState() {
@@ -74,6 +82,7 @@ function isTaskDone(taskId) {
 }
 
 function isDayComplete(dayIdx) {
+  if (state.dayComplete[String(dayIdx)]) return true;
   const tasks = getAllTasks(dayIdx);
   return tasks.length > 0 && tasks.every(t => isTaskDone(t.id));
 }
@@ -102,20 +111,22 @@ function addCustomTask(dayIdx, text) {
 }
 
 function markAllDone(dayIdx) {
-  const tasks    = getAllTasks(dayIdx);
-  const allDone  = tasks.every(t => isTaskDone(t.id));
-  tasks.forEach(t => { state.completed[t.id] = !allDone; });
-  saveState();
-  if (!allDone) {
-    if (!state.congratsShown[dayIdx]) {
-      state.congratsShown[dayIdx] = true;
-      saveState();
+  const currentlyComplete = isDayComplete(dayIdx);
+  const tasks = getAllTasks(dayIdx);
+
+  if (currentlyComplete) {
+    state.dayComplete[String(dayIdx)] = false;
+    tasks.forEach(t => { state.completed[t.id] = false; });
+    state.congratsShown[String(dayIdx)] = false;
+  } else {
+    state.dayComplete[String(dayIdx)] = true;
+    tasks.forEach(t => { state.completed[t.id] = true; });
+    if (!state.congratsShown[String(dayIdx)]) {
+      state.congratsShown[String(dayIdx)] = true;
       showToast(dayIdx);
     }
-  } else {
-    state.congratsShown[dayIdx] = false;
-    saveState();
   }
+  saveState();
   updateDayCard(dayIdx);
   updateOverall();
 }
@@ -137,20 +148,28 @@ function deleteTask(taskId, dayIdx) {
 
 /* ── Overall Progress ─────────────────────────────────────────── */
 function updateOverall() {
-  let totalDone = 0, totalAll = 0;
+  const totalDays    = BOOTCAMP.length;
+  const doneDays     = BOOTCAMP.filter((_, i) => isDayComplete(i)).length;
+
+  let totalTasks = 0, doneTasks = 0;
   BOOTCAMP.forEach((_, idx) => {
     const tasks = getAllTasks(idx);
-    totalAll  += tasks.length;
-    totalDone += tasks.filter(t => isTaskDone(t.id)).length;
+    totalTasks += tasks.length;
+    doneTasks  += tasks.filter(t => isTaskDone(t.id)).length;
   });
 
-  const pct = totalAll ? Math.round((totalDone / totalAll) * 100) : 0;
+  // Use days as the unit for the progress bar
+  const pct = Math.round((doneDays / totalDays) * 100);
   document.getElementById('overallPct').textContent = pct + '%';
   document.getElementById('overallBar').style.width = pct + '%';
 
-  const sub = totalDone === totalAll && totalAll > 0
-    ? `🎊 All ${totalAll} tasks complete — you built your website!`
-    : `${totalDone} of ${totalAll} tasks complete${totalAll - totalDone > 0 ? ' — ' + (totalAll - totalDone) + ' to go!' : ''}`;
+  let sub;
+  if (doneDays === totalDays) {
+    sub = `🎊 All 5 days complete — you built your website!`;
+  } else {
+    sub = `${doneDays} of ${totalDays} days complete — ${totalDays - doneDays} to go!`;
+    if (totalTasks > 0) sub += ` (${doneTasks}/${totalTasks} tasks)`;
+  }
   document.getElementById('overallSub').textContent = sub;
 }
 
