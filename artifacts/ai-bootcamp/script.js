@@ -53,6 +53,25 @@ function isDayComplete(dayIdx) {
   return tasks.length > 0 && tasks.every(t => isTaskDone(t.id));
 }
 
+/* ── Plant Companion ──────────────────────────────────────────── */
+const PLANT_STAGES = ['seedling','young','growing','thriving','blooming','perfect'];
+const PLANT_MOODS = [
+  'Just sprouted — complete a day to help me grow! 🌱',
+  'One day down — I\'m stretching toward the light! 🌿',
+  'Two days — my leaves are filling in nicely! 🌿',
+  'Halfway there — I\'m growing tall and strong! 🌲',
+  'Almost finished — look at these blossoms! 🌸',
+  '🎊 All 5 days done — I\'m in full bloom! You did it!'
+];
+
+function updatePlant(doneDays) {
+  const wrap = document.getElementById('plantWrap');
+  const mood = document.getElementById('plantMood');
+  if (!wrap || !mood) return;
+  wrap.dataset.stage = PLANT_STAGES[doneDays];
+  mood.textContent   = PLANT_MOODS[doneDays];
+}
+
 /* ── Overall Progress ─────────────────────────────────────────── */
 function updateOverall() {
   const totalDays = BOOTCAMP.length;
@@ -66,6 +85,8 @@ function updateOverall() {
     ? '🎊 All 5 days complete — you built your website!'
     : `${doneDays} of ${totalDays} days complete — ${totalDays - doneDays} to go!`;
   document.getElementById('overallSub').textContent = sub;
+
+  updatePlant(doneDays);
 }
 
 /* ── Day Card (nav item) ──────────────────────────────────────── */

@@ -250,8 +250,6 @@ body::after {
 .day-num-3 { background: linear-gradient(145deg, #7888C0, #4858A0); }
 .day-num-4 { background: linear-gradient(145deg, #68ACBA, #387A90); }
 .day-num-5 { background: linear-gradient(145deg, #7898B8, #486080); }
-.day-num-6 { background: linear-gradient(145deg, #6890C0, #385A90); }
-.day-num-7 { background: linear-gradient(145deg, #5888B8, #2E5E88); }
 
 .day-card.is-complete .day-num {
   background: linear-gradient(145deg, #8DC49A, #5A9068);
@@ -431,8 +429,6 @@ body::after {
 .day-num-color-3 { background: linear-gradient(145deg, #7888C0, #4858A0); }
 .day-num-color-4 { background: linear-gradient(145deg, #68ACBA, #387A90); }
 .day-num-color-5 { background: linear-gradient(145deg, #7898B8, #486080); }
-.day-num-color-6 { background: linear-gradient(145deg, #6890C0, #385A90); }
-.day-num-color-7 { background: linear-gradient(145deg, #5888B8, #2E5E88); }
 
 .day-num-hero.is-complete {
   background: linear-gradient(145deg, #8DC49A, #5A9068);
@@ -797,4 +793,72 @@ body::after {
   .day-header-bar { padding: 12px 16px; }
   .day-hero { padding: 36px 16px 40px; }
   .toast { right: 14px; left: 14px; max-width: none; }
+}
+
+/* ── Plant Companion ──────────────────────────────────────────── */
+.plant-card {
+  background: var(--white);
+  border: 1px solid var(--border-blue);
+  border-radius: var(--radius);
+  padding: 24px 16px 18px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: var(--shadow);
+}
+
+.plant-svg { width: 160px; height: 224px; display: block; }
+
+.plant-mood {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--text-mid);
+  font-style: italic;
+  text-align: center;
+}
+
+/* Each stage group hidden by default */
+.ps { display: none; }
+
+/* Show the right group based on data-stage */
+[data-stage="seedling"] .ps-seedling { display: block; }
+[data-stage="young"]    .ps-young    { display: block; }
+[data-stage="growing"]  .ps-growing  { display: block; }
+[data-stage="thriving"] .ps-thriving { display: block; }
+[data-stage="blooming"] .ps-blooming { display: block; }
+[data-stage="perfect"]  .ps-perfect  { display: block; }
+
+/* Sway animation for stages young+ */
+@keyframes plant-sway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50%       { transform: rotate(1.5deg); }
+}
+@keyframes plant-bloom-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.08); opacity: 0.9; }
+}
+@keyframes plant-sparkle {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.8; }
+  50%       { transform: translateY(-5px) scale(1.15); opacity: 1; }
+}
+
+[data-stage="young"]    .ps-young,
+[data-stage="growing"]  .ps-growing,
+[data-stage="thriving"] .ps-thriving {
+  transform-origin: 100px 210px;
+  animation: plant-sway 4s ease-in-out infinite;
+}
+[data-stage="blooming"] .ps-blooming,
+[data-stage="perfect"]  .ps-perfect {
+  transform-origin: 100px 210px;
+  animation: plant-sway 5s ease-in-out infinite;
+}
+
+.plant-bloom-anim {
+  animation: plant-bloom-pulse 3s ease-in-out infinite;
+  transform-origin: center;
+}
+.plant-sparkle {
+  animation: plant-sparkle 2.2s ease-in-out infinite;
 }
