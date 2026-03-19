@@ -507,12 +507,39 @@ body::after {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
 }
 
 .day-pc-count {
   font-size: 0.78rem;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
+}
+
+.day-pc-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clear-all-btn {
+  background: transparent;
+  border: 1px solid rgba(160, 80, 60, 0.28);
+  border-radius: 20px;
+  padding: 4px 13px;
+  font-family: var(--font);
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: #8A4030;
+  cursor: pointer;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  transition: background 0.16s, border-color 0.16s, color 0.16s;
+}
+
+.clear-all-btn:hover {
+  background: rgba(160, 80, 60, 0.08);
+  border-color: rgba(160, 80, 60, 0.50);
 }
 
 /* ── Shared task styles ───────────────────────────────────────── */
