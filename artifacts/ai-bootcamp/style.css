@@ -250,6 +250,8 @@ body::after {
 .day-num-3 { background: linear-gradient(145deg, #7888C0, #4858A0); }
 .day-num-4 { background: linear-gradient(145deg, #68ACBA, #387A90); }
 .day-num-5 { background: linear-gradient(145deg, #7898B8, #486080); }
+.day-num-6 { background: linear-gradient(145deg, #6890C0, #385A90); }
+.day-num-7 { background: linear-gradient(145deg, #5888B8, #2E5E88); }
 
 .day-card.is-complete .day-num {
   background: linear-gradient(145deg, #8DC49A, #5A9068);
@@ -429,6 +431,8 @@ body::after {
 .day-num-color-3 { background: linear-gradient(145deg, #7888C0, #4858A0); }
 .day-num-color-4 { background: linear-gradient(145deg, #68ACBA, #387A90); }
 .day-num-color-5 { background: linear-gradient(145deg, #7898B8, #486080); }
+.day-num-color-6 { background: linear-gradient(145deg, #6890C0, #385A90); }
+.day-num-color-7 { background: linear-gradient(145deg, #5888B8, #2E5E88); }
 
 .day-num-hero.is-complete {
   background: linear-gradient(145deg, #8DC49A, #5A9068);
