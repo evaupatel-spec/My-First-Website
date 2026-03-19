@@ -143,18 +143,6 @@ function deleteTask(taskId) {
   render();
 }
 
-function clearAllTasks() {
-  const tasks = getAllTasks();
-  if (tasks.length === 0) return;
-  const key = String(dayIdx);
-  tasks.forEach(t => { delete state.completed[t.id]; });
-  state.customTasks[key] = [];
-  state.dayComplete[key] = false;
-  state.congratsShown[key] = false;
-  saveState();
-  render();
-}
-
 function markAllDone() {
   const complete = isDayComplete();
   const tasks    = getAllTasks();
@@ -281,7 +269,6 @@ function init() {
   render();
 
   document.getElementById('markAllBtn').addEventListener('click', markAllDone);
-  document.getElementById('clearAllBtn').addEventListener('click', clearAllTasks);
 
   const input  = document.getElementById('addInput');
   const addBtn = document.getElementById('addBtn');
