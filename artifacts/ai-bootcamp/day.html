@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Bootcamp — Day</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="day-page-body">
+
+    <header class="day-header-bar">
+      <a href="./" class="back-btn" aria-label="Back to overview">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Bootcamp
+      </a>
+
+      <div class="day-header-badge" id="dayBadge">Day 1</div>
+
+      <div class="day-header-right">
+        <span class="day-header-pct" id="dayHeaderPct">0%</span>
+      </div>
+    </header>
+
+    <div class="day-hero">
+      <svg class="day-hero-shell" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <path d="M100,185 C55,185 20,152 20,110 C20,68 55,32 100,32 C140,32 172,62 172,100 C172,132 150,155 120,155 C95,155 78,138 78,115 C78,95 92,80 112,80 C130,80 142,92 142,108 C142,120 133,130 120,130 C110,130 102,122 102,112 C102,104 108,98 116,98 C122,98 127,103 127,109" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M100,32 C100,32 85,75 100,110" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+        <path d="M100,32 C115,52 132,72 136,96" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.25"/>
+      </svg>
+
+      <div class="day-hero-inner">
+        <div class="day-num-hero" id="dayNumHero">1</div>
+        <h1 class="day-hero-title" id="dayTitle">Day 1</h1>
+        <p class="day-hero-sub" id="dayHeroSub">Your tasks for today</p>
+      </div>
+    </div>
+
+    <main class="day-main">
+
+      <div class="day-progress-card">
+        <div class="day-pc-top">
+          <span class="day-pc-label">Day Progress</span>
+          <span class="day-pc-pct" id="dayPct">0%</span>
+        </div>
+        <div class="day-pc-track">
+          <div class="day-pc-fill" id="dayBar" style="width:0%"></div>
+        </div>
+        <div class="day-pc-bottom">
+          <span class="day-pc-count" id="dayCount">0 / 0 tasks</span>
+          <button class="mark-all-btn" id="markAllBtn">Mark all done</button>
+        </div>
+      </div>
+
+      <ul class="task-list" id="taskList"></ul>
+
+      <div class="add-task-row">
+        <input
+          class="add-task-input"
+          id="addInput"
+          type="text"
+          placeholder="Add your own task…"
+          aria-label="Add a custom task"
+          maxlength="200"
+        />
+        <button class="add-task-btn" id="addBtn">+ Add</button>
+      </div>
+
+      <div class="congrats-banner" id="congratsBanner">
+        <span class="congrats-icon" id="congratsIcon">🎊</span>
+        <div class="congrats-text">
+          <strong id="congratsTitle">Day Complete!</strong>
+          <span id="congratsMsg"></span>
+        </div>
+      </div>
+
+    </main>
+
+    <div class="toast" id="toast" aria-live="polite">
+      <span class="toast-icon" id="toastIcon">🐚</span>
+      <div class="toast-text">
+        <strong id="toastTitle">Day Complete!</strong>
+        <p id="toastMsg">Amazing work!</p>
+      </div>
+    </div>
+
+    <script src="./day.js"></script>
+  </body>
+</html>

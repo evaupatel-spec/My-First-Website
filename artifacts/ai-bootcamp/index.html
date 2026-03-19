@@ -4,30 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI Bootcamp — Build Your Dream Website in 5 Days</title>
-    <meta name="description" content="A 5-day AI bootcamp where you build your dream website using AI tools and modern web skills." />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
 
-    <!-- HEADER -->
     <header class="site-header">
-
-      <!-- Large watermark shell, left -->
-      <svg class="hero-shell hero-shell-left" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <svg class="hero-shell hero-shell-left" viewBox="0 0 160 160" fill="none" aria-hidden="true">
         <path d="M80,148 C44,148 16,122 16,88 C16,54 44,26 80,26 C112,26 138,50 138,80 C138,106 118,124 96,124 C76,124 62,110 62,92 C62,76 74,64 90,64 C104,64 114,74 114,86 C114,96 106,104 96,104 C88,104 82,98 82,90 C82,84 86,80 92,80 C96,80 100,84 100,88" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
         <path d="M80,26 C80,26 68,60 80,88" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
         <path d="M80,26 C90,40 105,55 110,72" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.3"/>
       </svg>
-
-      <!-- Large watermark shell, right -->
-      <svg class="hero-shell hero-shell-right" viewBox="0 0 140 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <!-- Simple conch / spiral cone shell -->
+      <svg class="hero-shell hero-shell-right" viewBox="0 0 140 160" fill="none" aria-hidden="true">
         <path d="M70,20 C85,20 105,35 110,55 C116,78 104,102 86,112 C70,121 50,116 42,102 C35,90 40,74 52,68 C62,63 75,68 79,78 C83,86 78,97 69,100 C62,102 56,97 55,90" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
         <path d="M70,20 C60,38 58,62 62,80" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
-        <!-- ridges -->
         <path d="M75,28 C90,38 102,54 104,72" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.28"/>
-        <path d="M80,36 C92,46 100,62 99,78" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" opacity="0.20"/>
-        <!-- base curl -->
         <path d="M42,102 C38,110 42,128 55,132 C66,135 80,128 88,118" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
         <path d="M55,132 C52,138 56,148 65,148 C74,148 83,140 86,132" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.40"/>
       </svg>
@@ -37,26 +27,18 @@
         <h1 class="header-title">AI Bootcamp</h1>
         <p class="header-subtitle">Build your dream website in 5 days</p>
 
-        <!-- Shell + floral ornament divider -->
         <div class="ornament" aria-hidden="true">
-          <svg viewBox="0 0 320 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Left rule -->
+          <svg viewBox="0 0 320 36" fill="none">
             <line x1="0" y1="18" x2="110" y2="18" stroke="currentColor" stroke-width="0.8" opacity="0.35"/>
-            <!-- Left sprig -->
             <path d="M110,18 C104,14 100,10 98,6" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
-            <path d="M104,14 C100,12 97,13 95,16" fill="currentColor" opacity="0.25" stroke="none"/>
             <ellipse cx="96" cy="11" rx="5" ry="3" fill="currentColor" opacity="0.18" transform="rotate(-30 96 11)"/>
             <ellipse cx="103" cy="8" rx="4" ry="2.5" fill="currentColor" opacity="0.15" transform="rotate(-50 103 8)"/>
-            <!-- Center shell -->
             <path d="M148,18 C148,10 154,4 160,4 C166,4 172,9 172,16 C172,22 168,27 163,28 C159,28 156,25 156,21 C156,18 158,16 161,16 C163,16 165,18 165,20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
             <path d="M160,4 C158,10 157,14 158,18" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.35"/>
-            <!-- Center dot -->
             <circle cx="160" cy="18" r="2.5" fill="currentColor" opacity="0.20"/>
-            <!-- Right sprig (mirrored) -->
             <path d="M210,18 C216,14 220,10 222,6" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
             <ellipse cx="224" cy="11" rx="5" ry="3" fill="currentColor" opacity="0.18" transform="rotate(30 224 11)"/>
             <ellipse cx="217" cy="8" rx="4" ry="2.5" fill="currentColor" opacity="0.15" transform="rotate(50 217 8)"/>
-            <!-- Right rule -->
             <line x1="210" y1="18" x2="320" y2="18" stroke="currentColor" stroke-width="0.8" opacity="0.35"/>
           </svg>
         </div>
@@ -69,24 +51,14 @@
           <div class="overall-bar-track">
             <div class="overall-bar-fill" id="overallBar" style="width:0%"></div>
           </div>
-          <p class="overall-sub" id="overallSub">0 of 5 days complete — let's get started!</p>
+          <p class="overall-sub" id="overallSub">Loading…</p>
         </div>
       </div>
     </header>
 
-    <!-- DAYS LIST -->
     <main class="main">
       <div class="days-list" id="daysList"></div>
     </main>
-
-    <!-- CONGRATS TOAST -->
-    <div class="toast" id="toast" aria-live="polite">
-      <span class="toast-icon" id="toastIcon">🐚</span>
-      <div class="toast-text">
-        <strong id="toastTitle">Day Complete!</strong>
-        <p id="toastMsg">You crushed it — keep the momentum going!</p>
-      </div>
-    </div>
 
     <script src="./script.js"></script>
   </body>
