@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --font-sans: var(--app-font-sans);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+:root {
+  --background: 120 20% 97%;
+  --foreground: 215 13% 15%;
+  --border: 120 8% 88%;
+  --card: 0 0% 100%;
+  --card-foreground: 215 13% 15%;
+  --card-border: 120 8% 90%;
+  --primary: 207 11% 39%;
+  --primary-foreground: 0 0% 100%;
+  --primary-border: hsl(207 11% 31%);
+  --secondary: 120 8% 93%;
+  --secondary-foreground: 215 13% 15%;
+  --secondary-border: hsl(120 8% 85%);
+  --muted: 120 8% 94%;
+  --muted-foreground: 215 10% 50%;
+  --muted-border: hsl(120 8% 88%);
+  --accent: 139 63% 32%;
+  --accent-foreground: 0 0% 100%;
+  --accent-border: hsl(139 63% 24%);
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --destructive-border: hsl(0 84% 52%);
+  --popover: 0 0% 100%;
+  --popover-foreground: 215 13% 15%;
+  --popover-border: hsl(120 8% 88%);
+  --input: 120 8% 82%;
+  --ring: 139 63% 32%;
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 215 13% 15%;
+  --sidebar-border: hsl(120 8% 88%);
+  --app-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+  --radius: 6px;
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased; }
+}
+
+/* Plant animations */
+@keyframes sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50%       { transform: rotate(2deg); }
+}
+@keyframes sway-gentle {
+  0%, 100% { transform: rotate(-1deg); }
+  50%       { transform: rotate(1.5deg); }
+}
+@keyframes bloom-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.07); opacity: 0.9; }
+}
+@keyframes sparkle-in {
+  0%   { transform: scale(0) rotate(0deg); opacity: 0; }
+  60%  { transform: scale(1.2) rotate(180deg); opacity: 1; }
+  100% { transform: scale(1) rotate(360deg); opacity: 0.85; }
+}
+@keyframes sparkle-float {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.8; }
+  50%       { transform: translateY(-6px) scale(1.1); opacity: 1; }
+}
+@keyframes droop {
+  0%, 100% { transform: rotate(12deg); }
+  50%       { transform: rotate(15deg); }
+}
+@keyframes dead-droop {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(38deg); }
+}
+@keyframes leaf-tremble {
+  0%, 100% { transform: rotate(var(--leaf-rot)) scaleY(1); }
+  50%       { transform: rotate(calc(var(--leaf-rot) + 3deg)) scaleY(0.95); }
+}
+
+.plant-sway    { animation: sway 4s ease-in-out infinite; transform-origin: 100px 220px; }
+.plant-bloom   { animation: bloom-pulse 3s ease-in-out infinite; transform-origin: center bottom; }
+.plant-droop   { animation: droop 5s ease-in-out infinite; transform-origin: 100px 218px; }
+.plant-dead    { animation: none; transform: rotate(38deg); transform-origin: 100px 218px; }
+.sparkle-float { animation: sparkle-float 2s ease-in-out infinite; }
